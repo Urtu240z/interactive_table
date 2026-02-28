@@ -1,0 +1,377 @@
+/* ====== LOCAL FONTS (OFFLINE) ====== */
+
+/* Montserrat (tu archivo se llama montserrat-..., aunque en Google era Montserrat Alternates) */
+@font-face{
+  font-family: "Montserrat Alternates";
+  src: url("../fonts/montserrat-v31-latin-300.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face{
+  font-family: "Montserrat Alternates";
+  src: url("../fonts/montserrat-v31-latin-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face{
+  font-family: "Montserrat Alternates";
+  src: url("../fonts/montserrat-v31-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face{
+  font-family: "Montserrat Alternates";
+  src: url("../fonts/montserrat-v31-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Comfortaa */
+@font-face{
+  font-family: "Comfortaa";
+  src: url("../fonts/comfortaa-v47-latin-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face{
+  font-family: "Comfortaa";
+  src: url("../fonts/comfortaa-v47-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face{
+  font-family: "Comfortaa";
+  src: url("../fonts/comfortaa-v47-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root{
+  --bg1: #f7f9ff;
+  --bg2: #f2f7f4;
+  --ink: #0f172a;
+  --muted: rgba(15,23,42,0.62);
+  --glass: rgba(255,255,255,0.70);
+  --line: rgba(15,23,42,0.14);
+  --shadow: 0 26px 70px rgba(15,23,42,0.14);
+  --radius: 26px;
+
+  --fontTitle: "Montserrat Alternates", system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  --fontBody: "Comfortaa", system-ui, -apple-system, Segoe UI, Roboto, Arial;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  margin:0;
+  color:var(--ink);
+  background:
+    radial-gradient(900px 450px at 20% 12%, rgba(120,149,255,0.22), transparent 62%),
+    radial-gradient(900px 450px at 80% 20%, rgba(119,255,204,0.14), transparent 60%),
+    linear-gradient(140deg, var(--bg1), var(--bg2));
+  font-family: var(--fontBody);
+  overflow:hidden;
+}
+
+/* ===== TOPBAR (solo banderas) ===== */
+.topbar{
+  position: fixed;
+  top:0;
+  left:0;
+  right:0;
+  height:86px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding: 0 28px;
+  z-index: 10;
+  background: linear-gradient(to bottom, rgba(247,249,255,0.78), rgba(247,249,255,0.18));
+  backdrop-filter: blur(10px);
+}
+
+.langBox{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:10px;
+}
+
+.langBox__title{
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+  font-family: var(--fontTitle);
+  font-weight: 800;
+}
+
+.langBox__buttons{
+  display:flex;
+  gap:10px;
+}
+
+.langbtn{
+  width:44px;
+  height:44px;
+  border-radius:999px;
+  border:0;
+  background: rgba(255,255,255,0.70);
+  box-shadow: 0 10px 26px rgba(15,23,42,0.12);
+  display:grid;
+  place-items:center;
+  padding:0;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.langbtn:hover{ transform: translateY(-1px); box-shadow: 0 14px 32px rgba(15,23,42,0.16); }
+.langbtn:active{ transform: translateY(0px) scale(0.98); }
+
+.langbtn.active{ outline: 2px solid rgba(92,124,255,0.40); }
+
+.langbtn img{
+  width:26px;
+  height:26px;
+  border-radius:999px;
+  object-fit:cover;
+}
+
+/* ===== STAGE fade ===== */
+.stage{ padding-top: 86px; }
+
+.fade-in{
+  opacity:1;
+  transform: translateY(0);
+  transition: opacity 650ms ease, transform 650ms ease; /* más lento */
+}
+.fade-out{
+  opacity:0;
+  transform: translateY(12px);
+  transition: opacity 650ms ease, transform 650ms ease;
+}
+
+/* ===== IDLE SCREEN ===== */
+.idle{
+  height: calc(100vh - 86px);
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  padding: 40px;
+}
+
+.scanBubble{
+  position: relative;
+  width: min(520px, 44vw);
+  padding: 28px 26px;
+  border-radius: var(--radius);
+  background: var(--glass);
+  border: 1px solid rgba(255,255,255,0.55);
+  box-shadow: var(--shadow);
+}
+
+.scanBubble__text{
+  font-family: var(--fontTitle);
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.scanBubble__sub{
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* Flecha/cola que apunta al escáner */
+.scanBubble__tail{
+  position:absolute;
+  left: -18px;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  transform: translateY(-50%) rotate(45deg);
+  background: var(--glass);
+  border-left: 1px solid rgba(255,255,255,0.55);
+  border-bottom: 1px solid rgba(255,255,255,0.55);
+  box-shadow: -10px 12px 30px rgba(15,23,42,0.08);
+}
+
+/* Target visual donde irá el lector (guía sutil) */
+.scannerTarget{
+  margin-left: 34px;
+  width: 180px;
+  height: 180px;
+  border-radius: 999px;
+  border: 1px dashed rgba(15,23,42,0.18);
+  background: radial-gradient(circle at 35% 35%, rgba(92,124,255,0.12), transparent 55%);
+  position: relative;
+  opacity: 0.85;
+}
+
+.scannerTarget::after{
+  content:"";
+  position:absolute;
+  inset: 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(15,23,42,0.10);
+  background: rgba(255,255,255,0.22);
+}
+
+/* ===== PANEL (ficha) ===== */
+.hidden{ display:none; }
+
+.panel{
+  width: min(1200px, 96vw);
+  margin: 0 auto;
+  margin-top: 30px;
+  background: var(--glass);
+  border: 1px solid rgba(255,255,255,0.55);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  display:grid;
+  grid-template-columns: 1fr 1px 0.92fr;
+  overflow:hidden;
+  padding: 0; /* el contenido ya tiene padding */
+}
+
+/* specs */
+.specs{ padding: 26px 28px; }
+.specs__kicker{
+  font-size:12px;
+  letter-spacing:0.22em;
+  color: var(--muted);
+  font-family: var(--fontTitle);
+  font-weight: 800;
+}
+.specs__name{
+  font-family: var(--fontTitle);
+  font-size: 40px;
+  margin-top: 10px;
+  font-weight: 700;
+}
+.specs__meta{
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.specs__list{
+  margin-top: 22px;
+  display:flex;
+  flex-direction:column;
+  gap: 12px;
+}
+.row{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:16px;
+  padding: 14px 14px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.58);
+  border: 1px solid rgba(15,23,42,0.08);
+}
+.row__label{
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  font-family: var(--fontTitle);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.row__value{
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* divider */
+.divider{
+  background: linear-gradient(to bottom, transparent, rgba(15,23,42,0.18), transparent);
+}
+
+/* visual */
+.visual{
+  padding: 26px 26px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.visual__frame{
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1 / 1;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.60);
+  border: 1px solid rgba(15,23,42,0.08);
+  display:grid;
+  place-items:center;
+  position: relative;
+  overflow:hidden;
+}
+.visual__frame::before{
+  content:"";
+  position:absolute;
+  inset:-40%;
+  background: radial-gradient(circle at 30% 20%, rgba(92,124,255,0.25), transparent 55%),
+              radial-gradient(circle at 70% 60%, rgba(46,230,166,0.18), transparent 58%);
+  filter: blur(12px);
+}
+#bote{
+  width: 62%;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 22px 30px rgba(15,23,42,0.16));
+  animation: floaty 3.4s ease-in-out infinite;
+  transform-origin: 50% 75%;
+}
+@keyframes floaty{
+  0%   { transform: translateY(0px) rotate(-0.6deg); }
+  50%  { transform: translateY(-10px) rotate(0.6deg); }
+  100% { transform: translateY(0px) rotate(-0.6deg); }
+}
+
+/* DEBUG */
+.debug{
+  grid-column: 1 / -1;
+  padding: 14px 18px;
+  border-top: 1px dashed rgba(15,23,42,0.16);
+  background: rgba(255,255,255,0.52);
+}
+.debug__title{
+  font-family: var(--fontTitle);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.debug__row{
+  display:flex;
+  gap:10px;
+}
+#debugCode{
+  flex:1;
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(15,23,42,0.14);
+  background: rgba(255,255,255,0.75);
+  outline: none;
+  font-size: 14px;
+}
+#debugGo{
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 0;
+  background: rgba(92,124,255,0.16);
+  font-family: var(--fontTitle);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}

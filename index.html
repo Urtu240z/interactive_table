@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mesa Interactiva</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+  <!-- Topbar fijo: NO se ve afectado por fade -->
+  <header class="topbar">
+    <div class="langBox">
+      <div id="langTitle" class="langBox__title">LANGUAGE</div>
+      <div class="langBox__buttons">
+        <button class="langbtn" data-lang="es" aria-label="Español">
+          <img src="assets/img/flags/es.png" alt="ES">
+        </button>
+        <button class="langbtn" data-lang="en" aria-label="English">
+          <img src="assets/img/flags/en.png" alt="EN">
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- STAGE (aquí luego haremos fade cuando mostremos ficha; topbar se queda fijo) -->
+  <main id="stage" class="stage fade-in">
+
+    <!-- Pantalla de espera -->
+    <section id="idle" class="idle">
+      <div class="scanBubble">
+        <div class="scanBubble__text">SCAN ME!</div>
+        <div class="scanBubble__sub" id="scanSub">Place the code near the scanner</div>
+        <div class="scanBubble__tail"></div>
+      </div>
+
+      <!-- “target” visual opcional donde irá el lector (solo guía) -->
+      <div class="scannerTarget" aria-hidden="true"></div>
+    </section>
+
+    <!-- Pantalla de ficha (la dejamos oculta por ahora; se mostrará al escanear) -->
+    <section id="panel" class="panel hidden">
+      <div class="specs">
+        <div class="specs__kicker" id="kicker">PRODUCT</div>
+        <div class="specs__name" id="productoNombre">—</div>
+        <div class="specs__meta" id="productoMeta"> </div>
+
+        <div class="specs__list">
+          <div class="row">
+            <div class="row__label" id="lblMarca">Brand</div>
+            <div class="row__value" id="valMarca">—</div>
+          </div>
+          <div class="row">
+            <div class="row__label" id="lblAcabado">Finish</div>
+            <div class="row__value" id="valAcabado">—</div>
+          </div>
+          <div class="row">
+            <div class="row__label" id="lblUso">Usage</div>
+            <div class="row__value" id="valUso">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <div class="visual">
+        <div class="visual__frame">
+          <img id="bote" src="assets/img/bote_default.png" alt="Product image">
+        </div>
+      </div>
+
+      <!-- DEBUG (solo visible si DEBUG=true en app.js) -->
+      <div id="debugPanel" class="debug hidden">
+        <div class="debug__title">DEBUG</div>
+        <div class="debug__row">
+          <input id="debugCode" type="text" placeholder="Type code (e.g. X001X2K9KD)" autocomplete="off">
+          <button id="debugGo">Simulate</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="data/productos.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
